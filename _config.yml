@@ -18,6 +18,9 @@ exclude:
   - node_modules
   - vendor
 collections:
+  videos:
+    output: true
+    permalink: /video/:name/
   berita:
     output: true
     permalink: /berita/:categories/:title/

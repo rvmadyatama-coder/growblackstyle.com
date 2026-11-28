@@ -3,77 +3,249 @@ layout: default
 title: "Berita Industri Knalpot & Otomotif Indonesia"
 description: "Kabar terbaru industri knalpot, teknologi, produsen lokal, regulasi, modifikasi, dan motorsport Indonesia."
 ---
-<section class="hero-grid">
-  <div class="hero-copy">
-    <p class="eyebrow">INDEPENDENT AUTOMOTIVE JOURNALISM</p>
-    <h1>Membaca perubahan dunia <span>otomotif dan industri.</span></h1>
-    <p class="hero-intro">Berita, analisis, dan cerita tentang otomotif, industri, bisnis, teknologi, serta perkembangan yang membentuk Indonesia.</p>
-    <a class="button button-light" href="#berita-terbaru">Jelajahi berita <span>↗</span></a>
-  </div>
-  <div class="hero-art" role="img" aria-label="Fotografi detail knalpot motor stainless steel">
-    <div class="hero-art-label"><span class="live-dot"></span> INDUSTRY REPORT</div>
-    <div class="hero-art-bottom"><span>01 / INDUSTRI</span><strong>Built by makers.<br>Driven by passion.</strong></div>
-  </div>
-</section>
 
 {% assign sorted_posts = site.berita | sort: "date" | reverse %}
-{% if sorted_posts.size > 0 %}
-<section class="lead-story container" aria-label="Berita utama">
+
+<section class="gb-editorial-head container" aria-label="Headline utama">
+  {% if sorted_posts.size > 0 %}
   {% assign lead = sorted_posts.first %}
-  <a class="lead-image" href="{{ lead.url | relative_url }}">
-    {% if lead.image %}<img src="{{ lead.image | relative_url }}" alt="{{ lead.image_alt | default: lead.title }}">{% else %}<div class="image-placeholder"><span>GROWBLACKSTYLE / HEADLINE</span></div>{% endif %}
-  </a>
-  <div class="lead-copy"><p class="eyebrow">HEADLINE / {{ lead.category | default: "BERITA UTAMA" }}</p><div class="news-meta"><time datetime="{{ lead.date | date_to_xmlschema }}">{{ lead.date | date: "%d %b %Y" }}</time><span>•</span>{{ lead.author | default: "Redaksi" }}</div><h2><a href="{{ lead.url | relative_url }}">{{ lead.title }}</a></h2><p>{{ lead.description | default: lead.excerpt | strip_html | truncate: 210 }}</p><a class="read-link" href="{{ lead.url | relative_url }}">Baca laporan ↗</a></div>
-</section>
-{% endif %}
+  <article class="gb-headline-main">
+    <a href="{{ lead.url | relative_url }}" class="gb-headline-image">
+      {% if lead.image %}
+      <img src="{{ lead.image | relative_url }}" alt="{{ lead.image_alt | default: lead.title }}">
+      {% else %}
+      <div class="image-placeholder">GROWBLACKSTYLE</div>
+      {% endif %}
+      <span class="image-category">{{ lead.category | default: "Berita" }}</span>
+      <div class="gb-headline-overlay">
+        <h1>{{ lead.title }}</h1>
+        <div class="news-meta">{{ lead.author | default: "Redaksi" }} · {{ lead.date | date: "%d %b %Y" }}</div>
+      </div>
+    </a>
+  </article>
 
-<section class="ticker" aria-label="Topik utama">
-  <span>FOCUS</span><b>INDUSTRI LOKAL</b><i>✳</i><b>TEKNOLOGI</b><i>✳</i><b>REGULASI</b><i>✳</i><b>MOTORSPORT</b><i>✳</i><b>MODIFIKASI</b>
-</section>
-
-<section class="section" id="berita-terbaru">
-  <div class="section-heading">
-    <div><p class="eyebrow">THE LATEST</p><h2>Kabar terbaru<span>.</span></h2></div>
-    <a class="text-link" href="{{ '/arsip/' | relative_url }}">Semua berita <span>↗</span></a>
-  </div>
-  <div class="filter-row" id="category-filters">
-    <button class="filter active" type="button" data-category="all" aria-pressed="true">Semua</button>
-    {% assign cats = site.data.categories %}
-    {% for cat in cats %}
-      <button class="filter" type="button" data-category="{{ cat.slug }}" aria-pressed="false">{{ cat.name }}</button>
+  <div class="gb-headline-stack">
+    {% for post in sorted_posts offset:1 limit:3 %}
+    <article class="gb-headline-small">
+      <a href="{{ post.url | relative_url }}">
+        {% if post.image %}
+        <img src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title }}" loading="lazy">
+        {% else %}
+        <div class="image-placeholder">G.</div>
+        {% endif %}
+        <span class="image-category">{{ post.category | default: "Berita" }}</span>
+        <div class="gb-headline-small-copy">
+          <h2>{{ post.title }}</h2>
+          <span class="gb-headline-date">{{ post.date | date: "%d %b %Y" }}</span>
+        </div>
+      </a>
+    </article>
     {% endfor %}
   </div>
-  <div class="news-grid" id="news-grid">
-    {% assign sorted_posts = site.berita | sort: "date" | reverse %}
-    {% for post in sorted_posts limit: 9 %}
-      <article class="news-card" data-category="{{ post.category_slug | default: 'otomotif' }}">
-        <a class="news-image" href="{{ post.url | relative_url }}">
-          {% if post.image %}<img src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title }}" loading="lazy">{% else %}<div class="image-placeholder"><span>GROWBLACKSTYLE</span></div>{% endif %}
-          <span class="image-category">{{ post.category | default: "Industri" }}</span>
-        </a>
-        <div class="news-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time><span>•</span><span>{{ post.author | default: "Redaksi" }}</span></div>
-        <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-        <p>{{ post.excerpt | strip_html | truncate: 145 }}</p>
-        <a class="read-link" href="{{ post.url | relative_url }}">Baca selengkapnya <span>↗</span></a>
-      </article>
-    {% endfor %}
+  {% else %}
+  <div class="empty-state">
+    <h2>Headline GROWBLACKSTYLE</h2>
+    <p>Berita terbaru akan tampil di sini.</p>
   </div>
-  {% if site.berita.size == 0 %}
-  <div class="empty-state"><span class="empty-mark">G.</span><h3>Ruang berita sedang disiapkan.</h3><p>Artikel pertama akan muncul di sini setelah diterbitkan melalui ruang redaksi.</p></div>
   {% endif %}
 </section>
 
-<section class="editorial-band">
-  <div><p class="eyebrow">FROM INDUSTRY TO EVERYDAY LIFE</p><h2>Melihat lebih dekat<br><em>industri yang bergerak.</em></h2></div>
-  <p>GROWBLACKSTYLE mengikuti dinamika otomotif, industri, bisnis, teknologi, kebijakan, dan manusia di balik perubahan. Liputan otomotif menjadi fokus utama, dengan cakupan yang lebih luas dan relevan bagi pembaca.</p>
-  <a class="button button-outline" href="{{ '/tentang/' | relative_url }}">Tentang redaksi <span>↗</span></a>
+<section class="ticker" aria-label="Topik utama">
+  <span>FOCUS</span>
+  <b>INDUSTRI LOKAL</b><i>✦</i>
+  <b>TEKNOLOGI</b><i>✦</i>
+  <b>REGULASI</b><i>✦</i>
+  <b>MOTORSPORT</b><i>✦</i>
+  <b>MODIFIKASI</b>
 </section>
 
-<section class="section category-section">
-  <div class="section-heading"><div><p class="eyebrow">EXPLORE THE BEAT</p><h2>Jelajahi topik<span>.</span></h2></div></div>
-  <div class="topic-grid">
-    {% for cat in site.data.categories %}
-    <a class="topic-card" href="{{ '/kategori/' | append: cat.slug | append: '/' | relative_url }}"><span>{{ cat.number }}</span><strong>{{ cat.name }}</strong><i>↗</i></a>
-    {% endfor %}
+<div class="gb-home-layout container">
+
+  <div class="gb-home-main">
+
+    <section class="section gb-latest-section" id="berita-terbaru">
+      <div class="section-heading gb-section-heading">
+        <div>
+          <p class="eyebrow">THE LATEST</p>
+          <h2>Terkini<span>.</span></h2>
+        </div>
+        <a class="text-link" href="{{ '/arsip/' | relative_url }}">Semua berita <span>→</span></a>
+      </div>
+
+      <div class="filter-row" id="category-filters">
+        <button class="filter active" type="button" data-category="all" aria-pressed="true">Semua</button>
+        {% for cat in site.data.categories %}
+        <button class="filter" type="button" data-category="{{ cat.slug }}" aria-pressed="false">{{ cat.name }}</button>
+        {% endfor %}
+      </div>
+
+      <div class="gb-latest-list" id="news-grid">
+        {% for post in sorted_posts limit:12 %}
+        <article class="news-card gb-latest-item" data-category="{{ post.category_slug | default: 'otomotif' }}">
+          <a class="gb-latest-image news-image" href="{{ post.url | relative_url }}">
+            {% if post.image %}
+            <img src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title }}" loading="lazy">
+            {% else %}
+            <div class="image-placeholder">G.</div>
+            {% endif %}
+            <span class="image-category">{{ post.category | default: "Berita" }}</span>
+          </a>
+
+          <div class="gb-latest-copy">
+            <div class="news-meta">
+              <span>{{ post.author | default: "Redaksi" }}</span>
+              <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %b %Y" }}</time>
+            </div>
+            <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+            <p>{{ post.excerpt | strip_html | truncate: 160 }}</p>
+            <a class="read-link" href="{{ post.url | relative_url }}">Baca berita <span>→</span></a>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      {% if site.berita.size == 0 %}
+      <div class="empty-state">
+        <h3>Ruang berita sedang disiapkan.</h3>
+        <p>Artikel akan muncul setelah diterbitkan.</p>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="gb-video-home section" id="growblack-video-home">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">GROWBLACKSTYLE VISUAL MEDIA</p>
+          <h2>Video<span>.</span></h2>
+        </div>
+        <a class="text-link" href="/video/">Semua video <span>→</span></a>
+      </div>
+
+      {% assign latest_videos = site.videos | sort: "date" | reverse %}
+      {% if latest_videos.size > 0 %}
+      <div class="gb-video-grid">
+        {% for video in latest_videos limit:3 %}
+        <article class="gb-video-card">
+          <a class="gb-video-thumb" href="{{ video.url | relative_url }}">
+            {% if video.thumbnail %}
+            <img src="{{ video.thumbnail | relative_url }}" alt="{{ video.title }}" loading="lazy">
+            {% else %}
+            <div class="gb-video-placeholder">GROWBLACKSTYLE VIDEO</div>
+            {% endif %}
+            <span class="gb-video-play">▶</span>
+            {% if video.duration %}<span class="gb-video-duration">{{ video.duration }}</span>{% endif %}
+          </a>
+          <div class="news-meta">{{ video.date | date: "%d %b %Y" }}</div>
+          <h3><a href="{{ video.url | relative_url }}">{{ video.title }}</a></h3>
+          {% if video.description %}<p>{{ video.description | strip_html | truncate: 120 }}</p>{% endif %}
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="gb-video-empty">
+        <div class="gb-video-empty-mark">▶</div>
+        <h3>Konten video segera hadir.</h3>
+        <p>Liputan, wawancara, review, dan cerita visual dunia otomotif.</p>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="editorial-band">
+      <div>
+        <p class="eyebrow">FROM INDUSTRY TO EVERYDAY LIFE</p>
+        <h2>Melihat lebih dekat<br><em>industri yang bergerak.</em></h2>
+      </div>
+      <p>GROWBLACKSTYLE mengikuti dinamika otomotif, industri, bisnis, teknologi, kebijakan, dan manusia di balik perubahan.</p>
+      <a class="button button-outline" href="{{ '/tentang/' | relative_url }}">Tentang redaksi <span>→</span></a>
+    </section>
+
+    <section class="section category-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">EXPLORE THE BEAT</p><h2>Jelajahi topik<span>.</span></h2></div>
+      </div>
+      <div class="topic-grid">
+        {% for cat in site.data.categories %}
+        <a class="topic-card" href="{{ '/kategori/' | append: cat.slug | append: '/' | relative_url }}">
+          <span>{{ cat.number }}</span><strong>{{ cat.name }}</strong><i>→</i>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+
   </div>
-</section>
+
+  <aside class="gb-home-sidebar" aria-label="Konten samping">
+
+    <section class="gb-sidebar-box gb-tv-box">
+      <div class="gb-sidebar-title"><span>GROWBLACKSTYLE</span><strong>TV</strong></div>
+
+      {% assign latest_videos = site.videos | sort: "date" | reverse %}
+      {% if latest_videos.size > 0 %}
+      {% assign featured_video = latest_videos.first %}
+
+      <a class="gb-sidebar-featured-video" href="{{ featured_video.url | relative_url }}">
+        {% if featured_video.thumbnail %}
+        <img src="{{ featured_video.thumbnail | relative_url }}" alt="{{ featured_video.title }}" loading="lazy">
+        {% else %}
+        <div class="gb-video-placeholder">GROWBLACKSTYLE TV</div>
+        {% endif %}
+        <span class="gb-sidebar-play">▶</span>
+      </a>
+
+      <div class="gb-sidebar-now">
+        <span class="gb-now-label">NOW PLAYING</span>
+        <strong>{{ featured_video.title }}</strong>
+      </div>
+
+      <div class="gb-sidebar-playlist">
+        {% for video in latest_videos limit:4 %}
+        <a class="gb-playlist-item" href="{{ video.url | relative_url }}">
+          {% if video.thumbnail %}
+          <img src="{{ video.thumbnail | relative_url }}" alt="" loading="lazy">
+          {% endif %}
+          <div><strong>{{ video.title }}</strong><small>GROWBLACKSTYLE TV</small></div>
+        </a>
+        {% endfor %}
+      </div>
+
+      {% else %}
+      <div class="gb-tv-placeholder">
+        <div class="gb-tv-placeholder-icon">▶</div>
+        <strong>GROWBLACKSTYLE TV</strong>
+        <p>Video report, wawancara, liputan, dan cerita visual.</p>
+        <a href="/video/">Jelajahi video →</a>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="gb-sidebar-box gb-sidebar-opinion">
+      <div class="gb-sidebar-section-heading">OPINI</div>
+      {% assign opinion_posts = sorted_posts | where: "category_slug", "opini" %}
+      {% if opinion_posts.size > 0 %}
+        {% for post in opinion_posts limit:3 %}
+        <article class="gb-sidebar-opinion-item">
+          <a href="{{ post.url | relative_url }}">
+            {% if post.image %}<img src="{{ post.image | relative_url }}" alt="" loading="lazy">{% endif %}
+            <div><strong>{{ post.title }}</strong><small>{{ post.date | date: "%d %b %Y" }}</small></div>
+          </a>
+        </article>
+        {% endfor %}
+      {% else %}
+      <div class="gb-sidebar-empty">
+        <p>Ruang opini dan perspektif.</p>
+        <a href="{{ '/arsip/' | relative_url }}">Jelajahi berita →</a>
+      </div>
+      {% endif %}
+    </section>
+
+    <section class="gb-sidebar-box gb-sidebar-topics">
+      <div class="gb-sidebar-section-heading">JELAJAHI KATEGORI</div>
+      {% for cat in site.data.categories %}
+      <a class="gb-sidebar-category" href="{{ '/kategori/' | append: cat.slug | append: '/' | relative_url }}">
+        {{ cat.name }} <span>→</span>
+      </a>
+      {% endfor %}
+    </section>
+
+  </aside>
+</div>

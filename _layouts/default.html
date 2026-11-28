@@ -14,11 +14,11 @@
   <link rel="alternate" type="application/atom+xml" href="{{ '/feed.xml' | relative_url }}">
 </head>
 <body>
-  <div class="topline"><div class="container"><span>INDEPENDENT MOTORCYCLE INDUSTRY MEDIA</span><span>INDONESIA <b>●</b> {{ site.time | date: "%d.%m.%Y" }}</span></div></div>
+  <div class="topline"><div class="container"><span>INDEPENDENT MOTORCYCLE INDUSTRY MEDIA</span><span>INDONESIA <b>&#9679;</b> {{ site.time | date: "%d.%m.%Y" }}</span></div></div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand brand-logo" href="{{ '/' | relative_url }}" aria-label="GROWBLACKSTYLE Beranda"><img src="{{ '/assets/images/growblackstyle-logo-horizontal.png' | relative_url }}" alt="GROWBLACKSTYLE Automotive & Exhaust Media" style="display:block;width:min(320px,100%);height:auto;"></a>
-      <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+      <button class="menu-toggle" aria-label="Buka navigasi" aria-expanded="false">&#9776;</button>
       <nav class="main-nav">
         <a href="{{ '/' | relative_url }}">Beranda</a>
         <a href="/arsip/">Berita</a>
@@ -26,9 +26,10 @@
         <a href="/kategori/industri/">Industri</a>
         <a href="/kategori/bisnis/">Bisnis</a>
         <a href="/kategori/teknologi/">Teknologi</a>
+        <a href="/video/">Video</a>
         <a href="/tentang/">Tentang</a>
       </nav>
-      <a class="header-cta" href="/kontak/">Hubungi redaksi <span>↗</span></a>
+      <a class="header-cta" href="/kontak/">Hubungi redaksi <span>&rarr;</span></a>
     </div>
   </header>
   <main>{{ content }}</main>
@@ -38,7 +39,7 @@
       <div class="footer-links"><strong>JELAJAHI</strong><a href="/arsip/">Semua berita</a><a href="/kategori/otomotif/">Otomotif</a><a href="https://hotel.growblackstyle.com/">Direktori hotel</a><a href="/tentang/">Tentang kami</a><a href="/kontak/">Kontak redaksi</a></div>
       <div class="footer-links"><strong>INFORMASI</strong><a href="/kebijakan-privasi/">Kebijakan privasi</a><a href="/pedoman-redaksi/">Pedoman redaksi</a><a href="/penafian/">Penafian</a></div>
     </div>
-    <div class="container footer-bottom"><span>© {{ site.time | date: "%Y" }} GROWBLACKSTYLE. ALL RIGHTS RESERVED.</span><span>BUILT FOR THE INDUSTRY.</span></div>
+    <div class="container footer-bottom"><span>&copy; {{ site.time | date: "%Y" }} GROWBLACKSTYLE. ALL RIGHTS RESERVED.</span><span>BUILT FOR THE INDUSTRY.</span></div>
   </footer>
   <script src="{{ '/assets/js/main.js' | relative_url }}" defer></script>
 </body>
